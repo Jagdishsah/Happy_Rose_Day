@@ -28,6 +28,14 @@
     </style>
 </head>
 <body>
+    <audio id="bg-music" loop preload="auto"><source src="../music.mp3" type="audio/mpeg"></audio>
+    <div style="position:fixed;top:20px;left:20px;z-index:9999;display:flex;gap:10px;">
+        <a href="../" style="background:rgba(20,0,10,0.85);backdrop-filter:blur(10px);border:1px solid rgba(255,0,127,0.4);border-radius:50px;padding:8px 18px;color:#fff;text-decoration:none;font-size:0.85rem;">🌹 Home</a>
+        <a href="../zara/" style="background:rgba(20,0,10,0.85);backdrop-filter:blur(10px);border:1px solid rgba(255,215,0,0.4);border-radius:50px;padding:8px 18px;color:#ffd700;text-decoration:none;font-size:0.85rem;">✨ Zara</a>
+        <a href="../memory.html" style="background:rgba(20,0,10,0.85);backdrop-filter:blur(10px);border:1px solid rgba(0,240,255,0.4);border-radius:50px;padding:8px 18px;color:#00f0ff;text-decoration:none;font-size:0.85rem;">📜 Memory</a>
+    </div>
+    <div onclick="const a=document.getElementById('bg-music');if(a.paused){a.play();this.innerText='🎵 Playing';}else{a.pause();this.innerText='🎶 Music';}" style="position:fixed;top:20px;right:20px;z-index:9999;background:rgba(20,0,10,0.85);border:1px solid rgba(255,0,127,0.4);border-radius:50px;padding:8px 18px;color:#ffe6f0;cursor:pointer;font-size:0.85rem;">🎶 Play Music</div>
+
     <div class="chronicle-card">
         <span class="tag">Immutable Distributed Ledger</span>
         <h1>The Eternal Chronicle</h1>
