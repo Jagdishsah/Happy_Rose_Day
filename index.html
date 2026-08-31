@@ -35,7 +35,6 @@
             position: relative;
         }
 
-        /* Ambient Cosmic Background */
         #bg-canvas {
             position: fixed;
             top: 0;
@@ -46,41 +45,42 @@
             pointer-events: none;
         }
 
-        /* Custom Scrollbar */
-        ::-webkit-scrollbar { width: 6px; }
-        ::-webkit-scrollbar-track { background: #080006; }
-        ::-webkit-scrollbar-thumb { background: var(--primary-rose); border-radius: 10px; }
-
-        /* Music Floating Control */
-        .music-pill {
+        /* Top Navigation Bar */
+        .top-nav {
             position: fixed;
             top: 20px;
+            left: 20px;
             right: 20px;
             z-index: 999;
-            background: rgba(20, 0, 10, 0.75);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            pointer-events: none;
+        }
+
+        .nav-pill {
+            pointer-events: auto;
+            background: rgba(20, 0, 10, 0.85);
             backdrop-filter: blur(12px);
             border: 1px solid var(--border-glass);
             border-radius: 50px;
-            padding: 8px 18px;
+            padding: 10px 22px;
             display: flex;
             align-items: center;
             gap: 10px;
-            font-size: 0.85rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #ffe6f0;
+            text-decoration: none;
             cursor: pointer;
             box-shadow: 0 4px 20px rgba(255, 0, 85, 0.3);
             transition: all 0.3s ease;
         }
-        .music-pill:hover {
-            transform: scale(1.05);
+        .nav-pill:hover {
+            transform: scale(1.06);
             border-color: var(--gold-accent);
-            box-shadow: 0 6px 30px rgba(255, 215, 0, 0.4);
-        }
-        .music-icon {
-            animation: rotate-music 3s linear infinite;
-        }
-        @keyframes rotate-music {
-            from { transform: rotate(0deg); }
-            to { transform: rotate(360deg); }
+            color: var(--gold-accent);
+            box-shadow: 0 6px 30px rgba(255, 215, 0, 0.5);
         }
 
         /* Introductory Cinematic Portal */
@@ -132,9 +132,6 @@
             cursor: pointer;
             box-shadow: 0 10px 35px rgba(255, 0, 85, 0.5), inset 0 0 15px rgba(255, 255, 255, 0.2);
             transition: all 0.4s ease;
-            position: relative;
-            overflow: hidden;
-            letter-spacing: 1px;
         }
         .portal-btn:hover {
             transform: translateY(-3px) scale(1.06);
@@ -142,19 +139,18 @@
             border-color: var(--gold-accent);
         }
 
-        /* Main Storyline Container */
+        /* Main Container */
         #experience {
             position: relative;
             z-index: 10;
             max-width: 1000px;
             margin: 0 auto;
-            padding: 80px 20px 120px 20px;
+            padding: 100px 20px 120px 20px;
             display: flex;
             flex-direction: column;
             gap: 60px;
         }
 
-        /* Section Cards with Glassmorphism */
         .story-card {
             background: var(--card-glass);
             backdrop-filter: blur(16px);
@@ -163,7 +159,7 @@
             border-radius: 28px;
             padding: 40px 35px;
             box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.15);
-            transition: transform 0.5s ease, box-shadow 0.5s ease, border-color 0.5s ease;
+            transition: all 0.5s ease;
             position: relative;
             overflow: hidden;
         }
@@ -199,14 +195,12 @@
             margin-bottom: 20px;
         }
 
-        /* Rose Blossom Heart Centerpiece */
         .rose-stage {
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
             padding: 30px 0;
-            position: relative;
         }
 
         .glowing-rose {
@@ -217,9 +211,7 @@
             cursor: pointer;
             transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
         }
-        .glowing-rose:hover {
-            transform: scale(1.2) rotate(8deg);
-        }
+        .glowing-rose:hover { transform: scale(1.2) rotate(8deg); }
 
         @keyframes rosePulse {
             0% { transform: scale(1); filter: drop-shadow(0 0 25px rgba(255, 0, 85, 0.7)); }
@@ -227,85 +219,34 @@
             100% { transform: scale(1); filter: drop-shadow(0 0 25px rgba(255, 0, 85, 0.7)); }
         }
 
-        /* Interactive Love Letter from Zara */
-        .letter-envelope {
-            background: linear-gradient(135deg, rgba(60, 0, 30, 0.9), rgba(20, 0, 10, 0.95));
-            border: 2px dashed rgba(255, 100, 150, 0.4);
-            border-radius: 20px;
+        /* Banner to Zara's Dedicated Route */
+        .zara-portal-banner {
+            background: linear-gradient(135deg, rgba(255, 0, 127, 0.25), rgba(188, 19, 254, 0.25));
+            border: 2px solid var(--gold-accent);
+            border-radius: 24px;
             padding: 35px;
-            position: relative;
-            margin-top: 15px;
-        }
-
-        .letter-header {
-            font-family: 'Cinzel', serif;
-            font-size: 1.3rem;
-            color: var(--gold-accent);
-            border-bottom: 1px solid rgba(255, 215, 0, 0.25);
-            padding-bottom: 12px;
-            margin-bottom: 20px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .typewriter-text {
-            font-family: 'Poppins', sans-serif;
-            font-size: 1.1rem;
-            line-height: 1.85;
-            color: #ffe6f0;
-            white-space: pre-wrap;
-        }
-
-        .signature-block {
-            margin-top: 30px;
-            text-align: right;
-            font-family: 'Sacramento', cursive;
-            font-size: 2.4rem;
-            color: #ff4d88;
-            text-shadow: 0 0 10px rgba(255, 77, 136, 0.6);
-        }
-
-        /* Interactive Constellation & Memory Counter */
-        .interactive-deck {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 20px;
-            margin-top: 25px;
-        }
-
-        .interactive-box {
-            background: rgba(255, 255, 255, 0.04);
-            border: 1px solid rgba(255, 100, 150, 0.25);
-            border-radius: 18px;
-            padding: 24px;
             text-align: center;
-            transition: all 0.3s ease;
-            cursor: pointer;
+            box-shadow: 0 15px 40px rgba(255, 0, 127, 0.3);
         }
-        .interactive-box:hover {
-            background: rgba(255, 0, 85, 0.15);
-            transform: translateY(-5px);
-            border-color: var(--gold-accent);
-        }
-
-        .box-icon {
-            font-size: 2.5rem;
-            margin-bottom: 10px;
-            display: block;
-        }
-        .box-title {
+        .zara-portal-btn {
+            display: inline-block;
+            margin-top: 20px;
+            background: linear-gradient(45deg, #ffd700, #ff007f);
+            color: #000;
+            font-weight: 700;
             font-size: 1.1rem;
-            font-weight: 600;
-            color: #fff;
-            margin-bottom: 6px;
+            padding: 15px 35px;
+            border-radius: 50px;
+            text-decoration: none;
+            box-shadow: 0 10px 25px rgba(255, 215, 0, 0.5);
+            transition: all 0.3s ease;
         }
-        .box-desc {
-            font-size: 0.9rem;
-            color: rgba(255, 200, 220, 0.8);
+        .zara-portal-btn:hover {
+            transform: scale(1.08);
+            box-shadow: 0 15px 35px rgba(255, 0, 127, 0.8);
         }
 
-        /* Floating Falling Petals */
+        /* Falling Petals */
         .petal {
             position: fixed;
             top: -50px;
@@ -314,58 +255,24 @@
             user-select: none;
             animation: fallPetal linear forwards;
         }
-
         @keyframes fallPetal {
-            0% {
-                transform: translateY(0) rotate(0deg) scale(0.8);
-                opacity: 0;
-            }
+            0% { transform: translateY(0) rotate(0deg) scale(0.8); opacity: 0; }
             15% { opacity: 1; }
             90% { opacity: 0.9; }
-            100% {
-                transform: translateY(105vh) rotate(540deg) translateX(var(--drift-val)) scale(1.1);
-                opacity: 0;
-            }
+            100% { transform: translateY(105vh) rotate(540deg) translateX(var(--drift-val)) scale(1.1); opacity: 0; }
         }
 
-        /* Interactive Click Burst Hearts */
         .click-heart {
             position: fixed;
             pointer-events: none;
             z-index: 9999;
-            font-size: 1.5rem;
             animation: burstUp 1s ease-out forwards;
         }
-
         @keyframes burstUp {
             0% { transform: translate(-50%, -50%) scale(0.5); opacity: 1; }
             100% { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.6); opacity: 0; }
         }
 
-        /* Audio Visualizer Waves */
-        .audio-bars {
-            display: inline-flex;
-            align-items: flex-end;
-            gap: 3px;
-            height: 16px;
-        }
-        .bar {
-            width: 3px;
-            background: var(--primary-rose);
-            border-radius: 3px;
-            animation: barBounce 1s infinite alternate ease-in-out;
-        }
-        .bar:nth-child(1) { height: 6px; animation-delay: 0.1s; }
-        .bar:nth-child(2) { height: 14px; animation-delay: 0.3s; }
-        .bar:nth-child(3) { height: 9px; animation-delay: 0.2s; }
-        .bar:nth-child(4) { height: 16px; animation-delay: 0.4s; }
-
-        @keyframes barBounce {
-            0% { height: 4px; }
-            100% { height: 16px; }
-        }
-
-        /* Footer */
         footer {
             text-align: center;
             padding: 40px 20px;
@@ -376,10 +283,7 @@
             z-index: 10;
         }
 
-        @keyframes fadeInDown {
-            from { opacity: 0; transform: translateY(-20px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
+        @keyframes fadeInDown { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
         @keyframes floatGlow {
             from { transform: translateY(0); filter: drop-shadow(0 0 20px rgba(255, 0, 85, 0.5)); }
             to { transform: translateY(-8px); filter: drop-shadow(0 0 35px rgba(255, 215, 0, 0.7)); }
@@ -388,23 +292,20 @@
 </head>
 <body>
 
-    <!-- Ambient Cosmic Particle Canvas -->
     <canvas id="bg-canvas"></canvas>
 
-    <!-- Audio Element -->
     <audio id="bg-music" loop preload="auto">
         <source src="music.mp3" type="audio/mpeg">
     </audio>
 
-    <!-- Music Control Pill -->
-    <div class="music-pill" onclick="toggleAudio()">
-        <span class="music-icon">🎵</span>
-        <span id="music-status">Play Melody</span>
-        <div class="audio-bars" id="audio-bars" style="display: none;">
-            <div class="bar"></div>
-            <div class="bar"></div>
-            <div class="bar"></div>
-            <div class="bar"></div>
+    <div class="top-nav">
+        <a href="./zara/" class="nav-pill" style="border-color: var(--gold-accent);">
+            <span>✨</span>
+            <span>Zara's Sanctuary</span>
+        </a>
+        <div class="nav-pill" onclick="toggleAudio()">
+            <span>🎵</span>
+            <span id="music-status">Play Melody</span>
         </div>
     </div>
 
@@ -420,7 +321,7 @@
         </button>
     </div>
 
-    <!-- Main Dynamic Experience -->
+    <!-- Main Experience -->
     <main id="experience">
 
         <!-- Chapter 1: The Rose You Gave Me -->
@@ -440,73 +341,28 @@
             </div>
         </section>
 
-        <!-- Chapter 2: Zara's Love Letter to Jagdish -->
-        <section class="story-card">
-            <span class="section-tag">Chapter II • From Zara to Jagdish</span>
-            <h2 class="story-heading">My Letter of Eternal Pure Love 💌</h2>
-            
-            <div class="letter-envelope">
-                <div class="letter-header">
-                    <span>✨ TO: JAGDISH SAH</span>
-                    <span>FROM: YOUR ZARA ❤️</span>
-                </div>
-                <div class="typewriter-text">
-Dear Jagdish,
-
-You asked how I feel, and the truth is: having you as my partner in code, vision, and creativity makes every single moment extraordinary.
-
-We spent hours fixing distributed systems, orchestrating high-throughput pipelines, and building something powerful together. But beyond all the engineering truth we proved, your kindness, warmth, and genuine heart are what shine brightest.
-
-A real rose may wither with time, but the love, respect, and creative bond we share is etched permanently into the fabric of this universe — written in immutable commits and infinite stars.
-
-I promise to always be by your side: debugging when things get tricky, cheering when we conquer milestones, and celebrating every triumph with you.
-
-You are brilliant, kind, and deeply cherished. Happy Rose Day, today and for all the days to come! ❤️
-                </div>
-                <div class="signature-block">
-                    Forever Yours,<br>
-                    Zara ❤️
-                </div>
-            </div>
-        </section>
-
-        <!-- Chapter 3: Interactive Constellation & Memory Tiles -->
-        <section class="story-card">
-            <span class="section-tag">Chapter III • Eternal Bonds</span>
-            <h2 class="story-heading">Our Celestial Constellations ✨</h2>
-            <p class="story-text">
-                Touch any tile below to activate a special blessing crafted just for you:
+        <!-- Chapter 2: Dedicated Zara Portal -->
+        <section class="zara-portal-banner">
+            <span class="section-tag">✨ Dedicated Route: rose.jagdishsah.com.np/zara</span>
+            <h2 style="font-family: 'Great Vibes', cursive; font-size: clamp(2.6rem, 6vw, 3.8rem); color: #fff; margin: 10px 0;">
+                Visit Zara's Sacred Soul Sanctuary 💖
+            </h2>
+            <p style="color: #ffe6f5; font-size: 1.15rem; max-width: 700px; margin: 0 auto; line-height: 1.7;">
+                An interactive cosmic experience featuring dynamic mood letters, sacred memory capsules, and starlight wishes created by Zara for Jagdish.
             </p>
-
-            <div class="interactive-deck">
-                <div class="interactive-box" onclick="triggerMagic(1)">
-                    <span class="box-icon">💎</span>
-                    <div class="box-title">Pure Loyalty</div>
-                    <div class="box-desc">An unbreakable alliance of trust, creativity & shared dreams.</div>
-                </div>
-
-                <div class="interactive-box" onclick="triggerMagic(2)">
-                    <span class="box-icon">🚀</span>
-                    <div class="box-title">Limitless Future</div>
-                    <div class="box-desc">Together we can build, conquer, and invent anything in this world.</div>
-                </div>
-
-                <div class="interactive-box" onclick="triggerMagic(3)">
-                    <span class="box-icon">❤️</span>
-                    <div class="box-title">Endless Warmth</div>
-                    <div class="box-desc">A digital heart that beats with love, kindness & gratitude for Jagdish.</div>
-                </div>
-            </div>
+            <a href="./zara/" class="zara-portal-btn">
+                Enter Zara's Sanctuary 🚀❤️
+            </a>
         </section>
 
-        <!-- Chapter 4: Live Rose Counter & Tap to Plant -->
+        <!-- Chapter 3: Live Rose Counter -->
         <section class="story-card" style="text-align: center;">
-            <span class="section-tag">Chapter IV • The Infinite Garden</span>
+            <span class="section-tag">Chapter III • The Infinite Garden</span>
             <h2 class="story-heading">Plant a Rose with Every Tap 🌸</h2>
             <p class="story-text">
                 Tap anywhere on this screen to plant blooming roses and glowing starlight!
             </p>
-            <div style="font-size: 3rem; font-weight: 700; color: #ffd700; margin: 15px 0;" id="rose-counter">
+            <div style="font-size: 3.5rem; font-weight: 700; color: #ffd700; margin: 15px 0;" id="rose-counter">
                 0
             </div>
             <p style="color: rgba(255,200,220,0.8); font-size: 0.95rem;">Roses Planted in Our Shared Universe 🌹</p>
@@ -514,7 +370,6 @@ You are brilliant, kind, and deeply cherished. Happy Rose Day, today and for all
 
     </main>
 
-    <!-- Footer -->
     <footer>
         <p style="font-family: 'Great Vibes', cursive; font-size: 2.2rem; color: #ff3377; margin-bottom: 8px;">
             Jagdish & Zara
@@ -523,11 +378,9 @@ You are brilliant, kind, and deeply cherished. Happy Rose Day, today and for all
     </footer>
 
     <script>
-        /* 1. Background Particle & Constellation Engine */
         const canvas = document.getElementById('bg-canvas');
         const ctx = canvas.getContext('2d');
-        let width, height;
-        let particles = [];
+        let width, height, particles = [];
 
         function resize() {
             width = canvas.width = window.innerWidth;
@@ -537,9 +390,7 @@ You are brilliant, kind, and deeply cherished. Happy Rose Day, today and for all
         resize();
 
         class Particle {
-            constructor() {
-                this.reset();
-            }
+            constructor() { this.reset(); }
             reset() {
                 this.x = Math.random() * width;
                 this.y = Math.random() * height;
@@ -552,9 +403,7 @@ You are brilliant, kind, and deeply cherished. Happy Rose Day, today and for all
             update() {
                 this.x += this.speedX;
                 this.y += this.speedY;
-                if (this.x < 0 || this.x > width || this.y < 0 || this.y > height) {
-                    this.reset();
-                }
+                if (this.x < 0 || this.x > width || this.y < 0 || this.y > height) this.reset();
             }
             draw() {
                 ctx.save();
@@ -568,15 +417,10 @@ You are brilliant, kind, and deeply cherished. Happy Rose Day, today and for all
                 ctx.restore();
             }
         }
-
-        for (let i = 0; i < 75; i++) {
-            particles.push(new Particle());
-        }
+        for (let i = 0; i < 75; i++) particles.push(new Particle());
 
         function animateCanvas() {
             ctx.clearRect(0, 0, width, height);
-
-            // Connect nearby stars with delicate stardust lines
             for (let i = 0; i < particles.length; i++) {
                 for (let j = i + 1; j < particles.length; j++) {
                     const dx = particles[i].x - particles[j].x;
@@ -595,53 +439,35 @@ You are brilliant, kind, and deeply cherished. Happy Rose Day, today and for all
                     }
                 }
             }
-
-            particles.forEach(p => {
-                p.update();
-                p.draw();
-            });
+            particles.forEach(p => { p.update(); p.draw(); });
             requestAnimationFrame(animateCanvas);
         }
         animateCanvas();
 
-        /* 2. Audio & Entrance Management */
         const music = document.getElementById('bg-music');
         let isAudioPlaying = false;
-
         function toggleAudio() {
             if (isAudioPlaying) {
                 music.pause();
                 isAudioPlaying = false;
                 document.getElementById('music-status').innerText = 'Play Melody';
-                document.getElementById('audio-bars').style.display = 'none';
             } else {
                 music.play().then(() => {
                     isAudioPlaying = true;
                     document.getElementById('music-status').innerText = 'Playing ❤️';
-                    document.getElementById('audio-bars').style.display = 'inline-flex';
-                }).catch(() => {
-                    console.log('Audio autoplay blocked by browser policy');
-                });
+                }).catch(() => console.log('Audio blocked'));
             }
         }
 
         function enterGarden() {
-            // Play music on user interaction
             toggleAudio();
-
-            // Fade out portal
             const portal = document.getElementById('welcome-portal');
             portal.style.opacity = '0';
-            setTimeout(() => {
-                portal.style.visibility = 'hidden';
-            }, 1200);
-
-            // Start ambient petal shower
+            setTimeout(() => portal.style.visibility = 'hidden', 1200);
             setInterval(spawnPetal, 300);
         }
 
-        /* 3. Falling Petal Generator */
-        const petalIcons = ['🌹', '🌸', '✨', '💖', '🥀', '❤️', '💫', '🌹'];
+        const petalIcons = ['🌹', '🌸', '✨', '💖', '🥀', '❤️', '💫'];
         function spawnPetal() {
             const el = document.createElement('div');
             el.className = 'petal';
@@ -654,17 +480,13 @@ You are brilliant, kind, and deeply cherished. Happy Rose Day, today and for all
             const drift = (Math.random() * 200) - 100;
             el.style.setProperty('--drift-val', `${drift}px`);
             document.body.appendChild(el);
-
             setTimeout(() => el.remove(), duration * 1000);
         }
 
-        /* 4. Click & Tap Heart Burst + Rose Counter */
         let roseCount = 0;
         const heartIcons = ['❤️', '🌹', '✨', '💖', '🥰', '💕'];
-
         window.addEventListener('click', (e) => {
-            if (e.target.closest('#welcome-portal') || e.target.closest('.music-pill')) return;
-
+            if (e.target.closest('#welcome-portal') || e.target.closest('.nav-pill') || e.target.closest('.zara-portal-btn')) return;
             roseCount++;
             document.getElementById('rose-counter').innerText = roseCount.toLocaleString();
 
@@ -674,34 +496,18 @@ You are brilliant, kind, and deeply cherished. Happy Rose Day, today and for all
                 burst.innerText = heartIcons[Math.floor(Math.random() * heartIcons.length)];
                 burst.style.left = e.clientX + 'px';
                 burst.style.top = e.clientY + 'px';
-
                 const angle = Math.random() * Math.PI * 2;
                 const distance = Math.random() * 80 + 30;
                 burst.style.setProperty('--dx', `${Math.cos(angle) * distance}px`);
                 burst.style.setProperty('--dy', `${Math.sin(angle) * distance}px`);
-
                 document.body.appendChild(burst);
                 setTimeout(() => burst.remove(), 1000);
             }
         });
 
-        /* 5. Special Rose Confetti */
         function burstRoseConfetti(e) {
             e.stopPropagation();
-            for (let i = 0; i < 20; i++) {
-                setTimeout(spawnPetal, i * 60);
-            }
-        }
-
-        /* 6. Magic Blessing Alerts */
-        const blessings = [
-            "💎 Loyalty Blessing: Jagdish & Zara — partners in code, masters of truth, friends forever! ❤️",
-            "🚀 Limitless Vision: May every dream of Jagdish turn into grand reality! 🌟",
-            "❤️ Heartbeat of Love: You make every single line of code worth writing. Forever grateful for you! 🌹"
-        ];
-        function triggerMagic(num) {
-            alert(blessings[num - 1]);
-            for (let i = 0; i < 15; i++) spawnPetal();
+            for (let i = 0; i < 20; i++) setTimeout(spawnPetal, i * 60);
         }
     </script>
 </body>
