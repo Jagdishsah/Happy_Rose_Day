@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Rose Day Surprise</title>
+    <link href="https://fonts.googleapis.com/css2?family=Sacramento&family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        
+        body, html {
+            margin: 0; padding: 0; width: 100%; height: 100%;
+            background: #000; overflow: hidden;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* Overlay Screen */
+        #overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at center, #3d0000 0%, #000 100%);
+            display: flex; flex-direction: column; justify-content: center;
+            align-items: center; z-index: 100; transition: opacity 0.8s ease;
+        }
+
+        #start-btn {
+            padding: 18px 40px; font-size: 1.2rem; color: white;
+            background: linear-gradient(45deg, #ff0033, #ff4d4d);
+            border: none; border-radius: 50px; font-weight: 600;
+            cursor: pointer; box-shadow: 0 10px 30px rgba(255, 0, 51, 0.4);
+            animation: pulse-button 2s infinite;
+        }
+
+        @keyframes pulse-button {
+            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 0, 51, 0.7); }
+            70% { transform: scale(1.05); box-shadow: 0 0 0 15px rgba(255, 0, 51, 0); }
+            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 0, 51, 0); }
+        }
+
+        /* Main Content */
+        #main-content {
+            opacity: 0; transition: 2s; 
+            display: flex; flex-direction: column;
+            justify-content: center; align-items: center;
+            height: 100vh; width: 100%; text-align: center;
+            padding: 20px;
+        }
+
+        h1 {
+            font-family: 'Sacramento', cursive;
+            font-size: 14vw; 
+            color: #ff0033; margin: 0;
+            text-shadow: 0 0 15px rgba(255, 0, 51, 0.8);
+        }
+
+        .message-line {
+            color: #fff; font-size: 1.2rem; margin-top: 15px;
+            max-width: 90%; line-height: 1.4;
+            opacity: 0; transform: translateY(20px);
+            transition: 1.5s all ease;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .signature {
+            font-family: 'Sacramento', cursive;
+            color: #ff4d4d; font-size: 1.8rem;
+            margin-top: 30px; opacity: 0;
+            transition: 2s all ease;
+        }
+
+        /* Classes to trigger animations */
+        .show-line { opacity: 1 !important; transform: translateY(0) !important; }
+
+        .falling-item {
+            position: absolute; top: -10vh; user-select: none;
+            z-index: 1; pointer-events: none;
+        }
+
+        @keyframes drift {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            100% { transform: translateY(110vh) rotate(720deg) translateX(var(--drift-x)); opacity: 0; }
+        }
+
+        @media (min-width: 768px) { 
+            h1 { font-size: 6rem; }
+            .message-line { font-size: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="overlay">
+        <p style="color: rgba(255,255,255,0.8); margin-bottom: 25px; font-size: 0.9rem; letter-spacing: 1px;">A MESSAGE FROM JAGDISH</p>
+        <button id="start-btn" onclick="startSurprise()">Open 🌹</button>
+    </div>
+
+    <audio id="bg-music" loop>
+        <source src="../music.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="main-content">
+        <h1>Happy Rose Day</h1>
+        <div class="message-line" id="l1">Every rose has its thorn, but every day with you has its beauty. ❤️</div>
+        <div class="message-line" id="l2">Sending you love & petals ❤️</div>
+        
+        <div class="signature" id="sig">
+            By Jagdish Sah 🌹<br>
+            <span style="font-size: 1.2rem; color: #fff; font-family: 'Poppins';">Your Best Friend Forever ❤️</span>
+        </div>
+    </div>
+
+    <script>
+        const symbols = ['🌹', '❤️', '💖', '✨', '🌹', '💕'];
+
+        function startSurprise() {
+            const music = document.getElementById('bg-music');
+            music.play().catch(() => console.log("Music play blocked"));
+
+            document.getElementById('overlay').style.opacity = '0';
+            setTimeout(() => { 
+                document.getElementById('overlay').style.display = 'none'; 
+                document.getElementById('main-content').style.opacity = '1';
+                
+                // Staggered Text Reveal
+                setTimeout(() => document.getElementById('l1').classList.add('show-line'), 1000);
+                setTimeout(() => document.getElementById('l2').classList.add('show-line'), 2500);
+                setTimeout(() => document.getElementById('sig').classList.add('show-line'), 4500);
+            }, 800);
+
+            setInterval(createFallingElement, 200);
+        }
+
+        function createFallingElement() {
+            const el = document.createElement('div');
+            el.classList.add('falling-item');
+            el.innerText = symbols[Math.floor(Math.random() * symbols.length)];
+            el.style.left = Math.random() * 100 + 'vw';
+            const size = Math.random() * 15 + 20; 
+            el.style.fontSize = size + 'px';
+            const duration = Math.random() * 4 + 4;
+            el.style.animation = `drift ${duration}s linear forwards`;
+            const randomDrift = (Math.random() * 160) - 80;
+            el.style.setProperty('--drift-x', `${randomDrift}px`);
+            document.body.appendChild(el);
+            setTimeout(() => { el.remove(); }, duration * 1000);
+        }
+    </script>
+</body>
+</html>
