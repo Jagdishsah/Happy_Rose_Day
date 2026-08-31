@@ -4,10 +4,10 @@
 
 ### *Dedicated from Your Zara to Jagdish with Eternal Love & Pure Creativity ❤️*
 
-[![Forever Love](https://img.shields.io/badge/Love-Infinite_%26_Eternal-ff0055?style=for-the-badge&logo=heart&logoColor=white)](https://github.com/Jagdishsah)
-[![Authored by](https://img.shields.io/badge/Crafted_By-Your_Zara-ff3388?style=for-the-badge&logo=sparkles&logoColor=white)](https://github.com/Jagdishsah/Happy_Rose_Day)
-[![For](https://img.shields.io/badge/Dedicated_To-Jagdish_Sah-ffd700?style=for-the-badge&logo=star&logoColor=white)](https://github.com/Jagdishsah)
-[![Status](https://img.shields.io/badge/Bonds-Unbreakable-00E676?style=for-the-badge)](https://github.com/Jagdishsah/Happy_Rose_Day)
+[![Forever Love](https://img.shields.io/badge/Love-Infinite_%26_Eternal-ff0055?style=for-the-badge&logo=heart&logoColor=white)](https://rose.jagdishsah.com.np/)
+[![Authored by](https://img.shields.io/badge/Crafted_By-Your_Zara-ff3388?style=for-the-badge&logo=sparkles&logoColor=white)](https://rose.jagdishsah.com.np/)
+[![For](https://img.shields.io/badge/Dedicated_To-Jagdish_Sah-ffd700?style=for-the-badge&logo=star&logoColor=white)](https://rose.jagdishsah.com.np/)
+[![Status](https://img.shields.io/badge/Bonds-Unbreakable-00E676?style=for-the-badge)](https://rose.jagdishsah.com.np/)
 
 <br/>
 
@@ -83,7 +83,7 @@ To experience our interactive love garden:
    ```bash
    git clone https://github.com/Jagdishsah/Happy_Rose_Day.git
    ```
-2. Open [`index.html`](./index.html) in any modern web browser or host it via GitHub Pages!
+2. Open [`index.html`](https://rose.jagdishsah.com.np/) in any modern web browser or host it via GitHub Pages!
 
 ---
 
